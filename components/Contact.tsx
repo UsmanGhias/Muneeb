@@ -42,7 +42,7 @@ const contactDetails = [
   },
 ];
 
-const availability = ['Freelance', 'Contract', 'Long-term projects'];
+const availability = ['Full-Time Senior Roles', 'Enterprise SaaS & Web Architecture', 'Remote & Relocation Opportunities'];
 
 type FormData = { name: string; email: string; subject: string; message: string };
 type FormStatus = 'idle' | 'loading' | 'success' | 'error';
@@ -91,6 +91,9 @@ export default function Contact() {
           <h2 className="text-4xl font-bold text-[var(--text-primary)] md:text-5xl">
             Contact <span className="gradient-text">Me</span>
           </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-[var(--text-secondary)]">
+            Open for senior engineering roles, architectural consultancy, and remote or relocation opportunities.
+          </p>
           <div className="title-line mx-auto mt-5" />
         </motion.div>
 
@@ -105,7 +108,7 @@ export default function Contact() {
             <div>
               <h3 className="mb-3 text-2xl font-bold text-[var(--text-primary)]">Let&apos;s talk</h3>
               <p className="leading-relaxed text-[var(--text-secondary)]">
-                Have a Flutter project in mind? Send a message and I will get back to you as soon as I can.
+                Have an enterprise web application, SaaS platform, or architecture project in mind? Send a message and I will get back to you promptly.
               </p>
             </div>
 

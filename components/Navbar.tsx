@@ -1,15 +1,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaBars, FaTimes } from 'react-icons/fa';
+import { FaBars, FaTimes, FaFileAlt } from 'react-icons/fa';
 
 const navLinks = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
-  { href: '#applications', label: 'Apps' },
   { href: '#experience', label: 'Experience' },
-  { href: '#process', label: 'Process' },
+  { href: '#education', label: 'Education' },
+  { href: '#projects', label: 'Projects' },
   { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -68,7 +69,7 @@ export default function Navbar() {
             <span className="text-lg font-black tracking-[-0.03em] sm:text-xl">
               M<span className="gradient-text">.</span> Muneeb
             </span>
-            <span className="text-[0.7rem] font-medium text-[var(--text-secondary)]">Flutter Developer</span>
+            <span className="text-[0.7rem] font-medium text-[var(--text-secondary)]">Senior Full Stack Developer</span>
           </a>
 
           <ul className="hidden items-center gap-5 rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5 backdrop-blur-md lg:flex xl:gap-6">
@@ -98,18 +99,26 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <motion.a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('#contact');
-            }}
-            className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] px-5 py-2 text-sm font-semibold text-white transition-all duration-300 lg:flex"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            Hire Me
-          </motion.a>
+          <div className="hidden items-center gap-3 lg:flex">
+            <Link
+              href="/resume"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,212,255,0.35)] bg-white/[0.04] px-4 py-2 text-xs font-semibold text-white/90 transition-all duration-300 hover:border-[var(--accent2)] hover:text-[var(--accent2)]"
+            >
+              <FaFileAlt size={11} /> Resume
+            </Link>
+            <motion.a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('#contact');
+              }}
+              className="flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] px-5 py-2 text-sm font-semibold text-white transition-all duration-300"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              Hire Me
+            </motion.a>
+          </div>
 
           <button
             className="rounded-lg p-2 text-[var(--text-primary)] lg:hidden"
@@ -150,13 +159,20 @@ export default function Navbar() {
                 {link.label}
               </motion.a>
             ))}
+            <Link
+              href="/resume"
+              onClick={() => setMobileOpen(false)}
+              className="mt-3 flex items-center justify-center gap-2 rounded-full border border-[rgba(0,212,255,0.4)] bg-white/[0.05] py-2.5 text-center font-semibold text-white"
+            >
+              <FaFileAlt size={12} /> View Resume
+            </Link>
             <a
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick('#contact');
               }}
-              className="mt-4 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] py-3 text-center font-semibold text-white"
+              className="rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] py-3 text-center font-semibold text-white"
             >
               Hire Me
             </a>

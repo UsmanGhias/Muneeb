@@ -1,8 +1,9 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
-import Applications from '@/components/Applications';
 import Experience from '@/components/Experience';
+import Education from '@/components/Education';
+import Applications from '@/components/Applications';
 import HowIWork from '@/components/HowIWork';
 import Skills from '@/components/Skills';
 import Contact from '@/components/Contact';
@@ -16,8 +17,9 @@ export default function Home() {
       <Navbar />
       <Hero />
       <About />
-      <Applications />
       <Experience />
+      <Education />
+      <Applications />
       <HowIWork />
       <Skills />
       <Contact />

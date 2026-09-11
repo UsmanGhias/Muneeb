@@ -1,20 +1,24 @@
 import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
 import './globals.css';
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  display: 'swap',
-  variable: '--font-poppins',
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL('https://muneeb.codcrafters.org'),
-  title: 'Muhammad Muneeb | Flutter Developer',
+  metadataBase: new URL('https://muneeb-portfolio.vercel.app'),
+  title: 'Muhammad Muneeb | Senior Full Stack Developer & Web Architect',
   description:
-    'Flutter developer building Android and iOS applications since 2021. Currently working on production-grade apps at CodCrafters.',
-  keywords: ['Flutter', 'Mobile Developer', 'Dart', 'iOS', 'Android', 'Muhammad Muneeb'],
+    'Senior Full Stack Developer and Web Application Architect with a proven track record of delivering 25+ production-grade web applications and enterprise software platforms.',
+  keywords: [
+    'Senior Full Stack Developer',
+    'Web Application Architect',
+    'Software Engineer',
+    'React.js',
+    'Next.js',
+    'Node.js',
+    'TypeScript',
+    'Python',
+    'Django',
+    'Cloud Architecture',
+    'Muhammad Muneeb',
+  ],
   authors: [{ name: 'Muhammad Muneeb' }],
   icons: {
     icon: [
@@ -24,9 +28,9 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'Muhammad Muneeb | Flutter Developer',
+    title: 'Muhammad Muneeb | Senior Full Stack Developer & Web Architect',
     description:
-      'Flutter developer building Android and iOS applications with maintainable architecture and offline functionality.',
+      'Senior Full Stack Developer and Web Application Architect delivering enterprise SaaS, ERP systems, and high-availability cloud solutions.',
     type: 'website',
     images: ['/profile.jpeg'],
   },
@@ -34,8 +38,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={poppins.variable}>
-      <body className={poppins.className}>{children}</body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
+
+

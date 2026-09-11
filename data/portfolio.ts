@@ -47,6 +47,18 @@ export interface AppProject {
   screenshots: AppScreenshot[];
 }
 
+export interface CaseStudy {
+  id: string;
+  title: string;
+  category: string;
+  clientRegion: string;
+  description: string;
+  metrics: string[];
+  techStack: string[];
+  highlights: string[];
+  role: string;
+}
+
 export const apps: AppProject[] = [
   {
     id: 'noor-ul-haya',
@@ -64,7 +76,7 @@ export const apps: AppProject[] = [
     version: 'v1.3.0',
     packageName: 'org.codcrafters.noor',
     playStoreStatus: 'launching',
-    developer: 'CodCrafters',
+    developer: 'Muhammad Muneeb',
     platform: 'Android 7.0+',
     features: [
       'Live Adhan calculations with Hijri dates & sunrise times',
@@ -97,7 +109,7 @@ export const apps: AppProject[] = [
     name: 'ForgeNFit',
     tagline: 'Workout and nutrition tracking with adaptive coaching',
     description:
-      'A fitness and nutrition app for gym-goers: plan workouts, track nutrition, hit PRs with video-guided form cues, and use adaptive coaching on Android.',
+      'A comprehensive fitness and nutrition platform: workout scheduling, nutrition logging, video-guided form cues, and adaptive AI coaching on Android.',
     category: 'Health & Fitness',
     accent: '#f97316',
     accentSecondary: '#ea580c',
@@ -108,21 +120,21 @@ export const apps: AppProject[] = [
     version: 'v2.6.7',
     packageName: 'org.codcrafters.forgenfit',
     playStoreStatus: 'launching',
-    developer: 'CodCrafters',
+    developer: 'Muhammad Muneeb',
     platform: 'Android',
     features: [
       '7-day PPL workout splits with video-guided form cues',
-      'Nutrition tracker with large food database',
-      'Adaptive coach based on progress and recovery',
+      'Nutrition tracker with extensive nutritional database',
+      'Adaptive coach based on progress and recovery metrics',
       'Body metrics including BMI, WHR, TDEE, and BMR',
     ],
     techStack: ['Flutter', 'Riverpod', 'Hive', 'REST APIs'],
     story: {
       kind: 'problem',
-      title: 'User problem',
-      problem: 'Workout, nutrition and body metrics were spread across separate tools.',
+      title: 'Engineering Challenge',
+      problem: 'Workout routines, nutritional tracking, and health metrics were scattered across disparate tools.',
       response:
-        'Combined guided training, nutrition tracking, health calculations and adaptive coaching in one Flutter application.',
+        'Architected an all-in-one mobile suite integrating guided training, macro tracking, health algorithms, and adaptive recovery coaching.',
     },
     screenshots: [
       { src: '/apps/forgenfit/1.png', alt: 'ForgeNFit Home Dashboard', caption: 'Home' },
@@ -135,9 +147,9 @@ export const apps: AppProject[] = [
   {
     id: 'clivora',
     name: 'Clivora',
-    tagline: 'CRM, invoicing, and marketplace for freelancers',
+    tagline: 'CRM, invoicing, and marketplace for freelancers & agencies',
     description:
-      'A business operating system for freelancers and agencies with CRM, projects, invoicing, and integrated tools on web and Android with one account.',
+      'An all-in-one business operating suite for freelancers and agencies featuring CRM, project tracking, invoicing, financial dashboards, and client collaboration.',
     category: 'Business · Productivity',
     accent: '#6366f1',
     accentSecondary: '#4f46e5',
@@ -148,23 +160,23 @@ export const apps: AppProject[] = [
     version: 'v2.10.7',
     packageName: 'org.codcrafters.clivora',
     playStoreStatus: 'launching',
-    developer: 'CodCrafters',
+    developer: 'Muhammad Muneeb',
     platform: 'Web + Android',
     features: [
-      'Business command center with revenue snapshot',
-      'Client CRM with search and management',
-      'Projects, time tracking, and budgets',
-      'Professional invoicing with branded PDF export',
+      'Business command center with real-time revenue analytics',
+      'Client CRM with search, lead tracking, and contact management',
+      'Projects, time tracking, budgets, and milestone delivery',
+      'Professional invoicing with branded PDF generation and payments',
     ],
     techStack: ['Flutter', 'Riverpod', 'SQLite', 'REST APIs'],
     story: {
       kind: 'platform',
-      title: 'Platform structure',
+      title: 'Architecture & Modules',
       items: [
-        'Web application',
-        'Android application',
-        'Shared backend',
-        'Role-based business modules',
+        'Web Application & Admin Portal',
+        'Cross-Platform Android App',
+        'Scalable RESTful Backend',
+        'Role-Based Business Modules',
       ],
     },
     screenshots: [
@@ -175,48 +187,109 @@ export const apps: AppProject[] = [
       { src: '/apps/clivora/5.svg', alt: 'Clivora Connect', caption: 'Connect' },
     ],
   },
+];
+
+export const caseStudies: CaseStudy[] = [
   {
-    id: 'codcrafters',
-    name: 'CODCrafters',
-    tagline: 'Studio app for services, quotes, and portfolio',
+    id: 'citizen-portal',
+    title: 'Government Citizen Services Portal',
+    category: 'Government & Public Sector',
+    clientRegion: 'Saudi Arabia & UAE',
     description:
-      'The official CODCrafters mobile app for exploring Flutter products, ERP services, and requesting custom software quotes.',
-    category: 'Business · Studio',
-    accent: '#0b6b4d',
-    accentSecondary: '#0891b2',
-    icon: '⚡',
-    appIcon: '/apps/codcrafters/icon.png',
-    website: 'https://codcrafters.org',
-    playStore: 'https://play.google.com/store/apps/details?id=org.codcrafters.codcrafters_app',
-    version: 'v1.0.0',
-    packageName: 'org.codcrafters.codcrafters_app',
-    playStoreStatus: 'launching',
-    developer: 'CodCrafters',
-    platform: 'Android',
-    features: [
-      'Explore CODCrafters portfolio of Flutter mobile apps',
-      'Request quotes for custom software development',
-      'Odoo ERP and business automation services',
-      'Direct contact with the development team',
+      'Lead full-stack development of a large-scale bilingual citizen services web portal connecting government agencies with citizens for visa processing, document verification, permit applications, and real-time tracking.',
+    metrics: ['50,000+ Registered Users', '99.95% System Uptime', 'Bilingual Arabic & English'],
+    techStack: ['Next.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Redis', 'AWS'],
+    highlights: [
+      'Delivered end-to-end visa and document verification pipeline serving 50,000+ registered citizens',
+      'Integrated government payment gateway and multi-channel SMS/email alerts',
+      'Engineered sub-second search and real-time status updates via WebSockets',
+      'Implemented high-security RBAC, audit logging, and data encryption for official government records',
     ],
-    techStack: ['Flutter', 'Firebase', 'REST APIs', 'Dart'],
-    story: {
-      kind: 'contribution',
-      title: 'Purpose',
-      purpose: 'A client-facing studio application for services, projects and quote requests.',
-      contribution: [
-        'Flutter UI',
-        'Firebase/API integration',
-        'Service and project presentation',
-        'Contact workflows',
-      ],
-    },
-    screenshots: [
-      { src: '/apps/codcrafters/1.svg', alt: 'CODCrafters Studio Overview', caption: 'Studio' },
-      { src: '/apps/codcrafters/2.svg', alt: 'CODCrafters Portfolio', caption: 'Portfolio' },
-      { src: '/apps/codcrafters/3.svg', alt: 'CODCrafters Services', caption: 'Services' },
-      { src: '/apps/codcrafters/4.svg', alt: 'CODCrafters Quote Request', caption: 'Quote' },
-      { src: '/apps/codcrafters/5.svg', alt: 'CODCrafters Contact', caption: 'Contact' },
+    role: 'Lead Full-Stack Developer',
+  },
+  {
+    id: 'enterprise-erp',
+    title: 'Multi-Tenant Enterprise ERP Platform',
+    category: 'Enterprise SaaS & Resource Planning',
+    clientRegion: 'Middle East & Global Clients',
+    description:
+      'Architected and built a scalable multi-tenant ERP platform featuring integrated modules for HR management, payroll processing, inventory control, procurement workflows, and automated financial reporting.',
+    metrics: ['Multi-Tenant Architecture', 'Row-Level Security', 'Automated Financial Reports'],
+    techStack: ['Next.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Redis', 'Docker'],
+    highlights: [
+      'Multi-tenant architecture with robust tenant isolation and PostgreSQL row-level security',
+      'Role-based admin dashboards with comprehensive audit trails and granular permissions',
+      'Real-time payroll tax computation, invoice generation, and financial reconciliation',
+      'Sub-50ms query caching with Redis across high-frequency accounting tables',
     ],
+    role: 'Enterprise Web Architect',
+  },
+  {
+    id: 'fintech-dashboard',
+    title: 'Fintech Analytics & Payment Dashboard',
+    category: 'Fintech & Big Data',
+    clientRegion: 'North America & Europe',
+    description:
+      'High-throughput real-time financial dashboard processing massive transaction volumes with interactive data visualizations, KPI tracking, automated reconciliation, and fraud detection alerts.',
+    metrics: ['500K+ Daily Transactions', '<50ms Query Latency', 'PCI-Compliant Workflows'],
+    techStack: ['React.js', 'D3.js', 'Chart.js', 'Node.js', 'PostgreSQL', 'Redis'],
+    highlights: [
+      'Engineered architecture handling 500K+ daily transactions with sub-50ms latency',
+      'Interactive financial charting, cash flow forecasting, and custom KPI reporting with D3.js',
+      'PCI-compliant payment processor integrations with Stripe and PayPal',
+      'Automated reconciliation engine and real-time transaction anomaly detection',
+    ],
+    role: 'Senior Full Stack Engineer',
+  },
+  {
+    id: 'hospital-ehr',
+    title: 'Healthcare Patient Management (Hospital EHR)',
+    category: 'Healthcare Information Systems',
+    clientRegion: 'Middle East & Pakistan',
+    description:
+      'Full-stack hospital platform unifying electronic health records (EHR), appointment scheduling, pharmacy dispensing, laboratory queue management, billing, and real-time doctor dashboards.',
+    metrics: ['40% Admin Overhead Reduced', 'HIPAA-Compliant Design', 'Real-Time Doctor Dashboards'],
+    techStack: ['React.js', 'Node.js', 'PostgreSQL', 'RESTful APIs', 'Docker'],
+    highlights: [
+      'Reduced hospital administrative overhead by 40% within first three months of implementation',
+      'HIPAA-compliant encrypted clinical records storage and detailed audit trails',
+      'Unified doctor dashboard with live patient queues and lab result telemetry',
+      'Automated pharmacy inventory management and patient billing workflows',
+    ],
+    role: 'Full-Stack Product Engineer',
+  },
+  {
+    id: 'ecommerce-marketplace',
+    title: 'Multi-Vendor E-Commerce Marketplace',
+    category: 'E-Commerce & Digital Commerce',
+    clientRegion: 'Middle East & North America',
+    description:
+      'Multi-vendor marketplace featuring Next.js SSR storefront, product catalog with advanced Elasticsearch filtering, shopping cart, vendor dashboards, and automated order fulfillment.',
+    metrics: ['10,000+ Monthly Orders', 'Elasticsearch Sub-Second Search', 'Multi-Vendor Payouts'],
+    techStack: ['Next.js', 'TypeScript', 'Node.js', 'Elasticsearch', 'Stripe', 'PostgreSQL'],
+    highlights: [
+      'Ultra-fast product discovery and faceted search powered by Elasticsearch',
+      'Independent vendor portal with catalog management, sales analytics, and payouts',
+      'Automated order processing, Stripe checkout, and real-time delivery notifications',
+      'SSR optimized architecture achieving 95+ Core Web Vitals on mobile and desktop',
+    ],
+    role: 'Full-Stack Developer',
+  },
+  {
+    id: 'fleet-tracking',
+    title: 'Real-Time Logistics & Fleet Tracking',
+    category: 'Logistics & IoT Telematics',
+    clientRegion: 'Global Clients',
+    description:
+      'Live GPS fleet tracking dashboard with map visualization (Google Maps API), driver assignment workflows, delivery status updates via WebSocket, and route optimization algorithms.',
+    metrics: ['Live Telematics via WebSocket', 'Route Optimization Engine', 'Instant Driver Dispatch'],
+    techStack: ['React.js', 'Node.js', 'WebSockets', 'Google Maps API', 'PostGIS'],
+    highlights: [
+      'Live GPS map visualization displaying active vehicle positions and telematics in real time',
+      'Intelligent route optimization algorithms minimizing travel duration and fuel overhead',
+      'Automated dispatching and instant push/SMS notifications for order status changes',
+      'Analytical fleet management reporting dashboard utilizing PostGIS spatial queries',
+    ],
+    role: 'Full-Stack Engineer',
   },
 ];

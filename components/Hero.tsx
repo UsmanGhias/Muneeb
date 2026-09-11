@@ -1,7 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { FaArrowRight, FaEnvelope, FaGithub, FaLinkedin, FaPhone, FaUser } from 'react-icons/fa';
+import { FaArrowRight, FaEnvelope, FaFileAlt, FaGithub, FaLinkedin, FaPhone, FaUser } from 'react-icons/fa';
 import OrbitPortrait from './OrbitPortrait';
 
 const linkedInUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || '';
@@ -16,9 +17,10 @@ const socials = [
 ];
 
 const metrics = [
-  { value: '4', label: 'Production-grade Flutter apps' },
-  { value: '2023–Present', label: 'Flutter Developer at CodCrafters' },
-  { value: 'Android & iOS', label: 'Cross-platform development' },
+  { value: '25+', label: 'Production Apps Delivered Worldwide' },
+  { value: '4+ Yrs', label: 'Senior Full Stack & Architecture' },
+  { value: '20+', label: 'Global Clients (UAE, Saudi, US, UK)' },
+  { value: '500K+', label: 'Daily Transactions Handled' },
 ];
 
 export default function Hero() {
@@ -40,7 +42,7 @@ export default function Hero() {
           >
             <div className="availability-pill mx-auto mb-6 lg:mx-0">
               <span />
-              Available for work
+              Open to Remote &amp; Relocation
             </div>
 
             <p className="mb-2 text-base font-semibold text-[var(--accent2)]">Hello, I&apos;m</p>
@@ -49,14 +51,20 @@ export default function Hero() {
               <br />
               <span className="gradient-text">Muneeb</span>
             </h1>
-            <h2 className="mb-2 text-xl font-bold text-white/90 sm:text-2xl">Flutter Developer</h2>
-            <p className="mb-5 text-base text-white/70">Building mobile applications since 2021.</p>
+            <h2 className="mb-2 text-xl font-bold text-white/90 sm:text-2xl">
+              Senior Full Stack Developer &amp; Web Architect
+            </h2>
+            <p className="mb-5 text-sm font-medium uppercase tracking-wider text-[var(--accent2)]">
+              BS Software Engineering (PUCIT) · 4+ Years Experience
+            </p>
             <p className="mx-auto mb-4 max-w-xl text-base leading-relaxed text-white/75 lg:mx-0">
-              I develop Android and iOS applications with Flutter, focusing on maintainable architecture,
-              offline functionality and reliable API integration.
+              Specialized in architecting scalable enterprise SaaS platforms, multi-tenant ERP systems,
+              government citizen service portals, and high-throughput fintech dashboards using React.js,
+              Next.js, Node.js, Python, and cloud infrastructure (AWS, Docker).
             </p>
             <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-white/75 lg:mx-0">
-              At CodCrafters, I work on Noor Ul Haya, ForgeNFit, Clivora and the CODCrafters mobile application.
+              Delivered 25+ production applications for 20+ international clients across the Middle East,
+              Europe, and North America with 100% satisfaction.
             </p>
 
             <div className="mb-6 flex flex-wrap justify-center gap-3 lg:justify-start">
@@ -72,6 +80,15 @@ export default function Hero() {
               >
                 Hire Me <FaArrowRight />
               </motion.a>
+              <Link href="/resume">
+                <motion.span
+                  className="secondary-cta inline-flex items-center gap-2 cursor-pointer"
+                  whileHover={{ scale: 1.02, y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <FaFileAlt /> View Resume
+                </motion.span>
+              </Link>
               <motion.a
                 href="#about"
                 onClick={(e) => {
@@ -101,7 +118,7 @@ export default function Hero() {
               ))}
             </div>
 
-            <div className="hero-metrics mx-auto max-w-xl lg:mx-0">
+            <div className="hero-metrics mx-auto max-w-xl lg:mx-0 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {metrics.map((metric) => (
                 <div key={metric.label} className="hero-metric">
                   <strong>{metric.value}</strong>

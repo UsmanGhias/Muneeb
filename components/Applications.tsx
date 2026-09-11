@@ -3,8 +3,19 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaCheck, FaExternalLinkAlt, FaGooglePlay, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import { apps, type AppProject, type AppStory } from '@/data/portfolio';
+import {
+  FaCheck,
+  FaExternalLinkAlt,
+  FaGooglePlay,
+  FaChevronLeft,
+  FaChevronRight,
+  FaGlobe,
+  FaServer,
+  FaMobileAlt,
+  FaLayerGroup,
+  FaChartLine,
+} from 'react-icons/fa';
+import { apps, caseStudies, type AppProject, type AppStory, type CaseStudy } from '@/data/portfolio';
 
 const containerVariants = {
   hidden: {},
@@ -123,11 +134,11 @@ function StoryPanel({ story, accent }: { story: AppStory; accent: string }) {
     return (
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="story-block">
-          <h4>User problem</h4>
+          <h4>Problem Statement</h4>
           <p>{story.problem}</p>
         </div>
         <div className="story-block">
-          <h4>Product response</h4>
+          <h4>Engineering Solution</h4>
           <p>{story.response}</p>
         </div>
       </div>
@@ -157,7 +168,7 @@ function StoryPanel({ story, accent }: { story: AppStory; accent: string }) {
         <p>{story.purpose}</p>
       </div>
       <div className="story-block">
-        <h4>My contribution</h4>
+        <h4>Core Architecture</h4>
         <ul className="space-y-1.5">
           {story.contribution?.map((item) => (
             <li key={item} className="flex items-start gap-2">
@@ -174,15 +185,17 @@ function StoryPanel({ story, accent }: { story: AppStory; accent: string }) {
 function AppLinks({ app }: { app: AppProject }) {
   return (
     <div className="flex flex-wrap gap-3 pt-2">
-      <a
-        href={app.website}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] px-5 py-3 text-sm font-bold text-white transition-all duration-300"
-      >
-        <FaExternalLinkAlt size={11} />
-        Visit Website
-      </a>
+      {app.website && (
+        <a
+          href={app.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:scale-[1.02]"
+        >
+          <FaExternalLinkAlt size={11} />
+          Live Demo
+        </a>
+      )}
       {app.playStore && (
         <a
           href={app.playStore}
@@ -191,7 +204,7 @@ function AppLinks({ app }: { app: AppProject }) {
           className="inline-flex items-center gap-2 rounded-xl border border-[var(--accent)] bg-[#080817]/50 px-5 py-3 text-sm font-bold text-[var(--accent)] transition-all duration-300 hover:bg-[var(--accent)] hover:text-white"
         >
           <FaGooglePlay size={13} />
-          {app.playStoreStatus === 'launching' ? 'Coming to Play Store' : 'View on Play Store'}
+          {app.playStoreStatus === 'launching' ? 'Google Play Store' : 'View on Play Store'}
         </a>
       )}
     </div>
@@ -239,7 +252,7 @@ function AppShowcase({ app, index }: { app: AppProject; index: number }) {
           <StoryPanel story={app.story} accent={app.accentSecondary} />
 
           <div className="flex flex-wrap gap-2">
-            {app.techStack.slice(0, 4).map((tech) => (
+            {app.techStack.map((tech) => (
               <span
                 key={tech}
                 className="rounded-full border border-[rgba(108,99,255,0.28)] bg-[rgba(8,8,23,0.4)] px-3.5 py-1.5 text-sm font-semibold text-white/80"
@@ -256,38 +269,139 @@ function AppShowcase({ app, index }: { app: AppProject; index: number }) {
   );
 }
 
-export default function Applications() {
+function CaseStudyCard({ study }: { study: CaseStudy }) {
   return (
-    <section id="applications" className="relative overflow-hidden py-24">
+    <motion.div
+      variants={cardVariants}
+      className="timeline-card flex flex-col justify-between p-6 transition-all duration-300 hover:border-[var(--accent)]/50"
+    >
+      <div>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <span className="rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-3 py-1 text-xs font-bold text-[var(--accent2)]">
+            {study.category}
+          </span>
+          <span className="flex items-center gap-1.5 text-xs font-medium text-white/60">
+            <FaGlobe className="text-[var(--accent)]" /> {study.clientRegion}
+          </span>
+        </div>
+
+        <h3 className="text-xl font-black text-white">{study.title}</h3>
+        <p className="mt-1 text-xs font-bold uppercase tracking-wider text-[var(--accent2)]">
+          {study.role}
+        </p>
+
+        <p className="mt-3 text-sm leading-relaxed text-white/75">{study.description}</p>
+
+        {/* Metrics */}
+        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {study.metrics.map((m) => (
+            <div
+              key={m}
+              className="rounded-lg border border-white/5 bg-white/[0.03] p-2 text-center text-xs font-semibold text-emerald-400"
+            >
+              {m}
+            </div>
+          ))}
+        </div>
+
+        {/* Highlights */}
+        <div className="mt-5 space-y-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-white/50">Key Deliverables</p>
+          {study.highlights.map((h, i) => (
+            <div key={i} className="flex items-start gap-2 text-xs text-white/80">
+              <FaCheck className="mt-0.5 flex-shrink-0 text-[var(--accent2)]" size={10} />
+              <span>{h}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
+        {study.techStack.map((tech) => (
+          <span
+            key={tech}
+            className="rounded-md bg-white/[0.04] px-2.5 py-1 text-[0.7rem] font-semibold text-[var(--text-secondary)]"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+export default function Applications() {
+  const [activeTab, setActiveTab] = useState<'case-studies' | 'mobile'>('case-studies');
+
+  return (
+    <section id="projects" className="relative overflow-hidden py-24">
+      {/* Anchor for backward compatibility with #applications */}
+      <div id="applications" className="absolute -top-24" />
+
       <div className="mx-auto max-w-6xl px-6">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
-          className="mb-14 text-center"
+          className="mb-10 text-center"
         >
           <h2 className="text-4xl font-bold text-[var(--text-primary)] md:text-5xl">
-            Flutter <span className="gradient-text">Applications</span>
+            Featured <span className="gradient-text">Projects &amp; Case Studies</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[var(--text-secondary)]">
-            Four production-grade Flutter apps built at CodCrafters, spanning Islamic lifestyle, fitness,
-            and business platforms — prepared for Play Store release.
+            Production web platforms, enterprise ERP systems, citizen service portals, and cross-platform mobile solutions architected for international clients.
           </p>
           <div className="title-line mx-auto mt-5" />
+
+          {/* View switcher */}
+          <div className="mt-8 inline-flex rounded-full border border-white/10 bg-white/[0.03] p-1.5 backdrop-blur-md">
+            <button
+              onClick={() => setActiveTab('case-studies')}
+              className={`flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-all duration-300 ${
+                activeTab === 'case-studies'
+                  ? 'bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] text-white shadow-lg'
+                  : 'text-white/70 hover:text-white'
+              }`}
+            >
+              <FaServer size={12} /> Enterprise Web Platforms ({caseStudies.length})
+            </button>
+            <button
+              onClick={() => setActiveTab('mobile')}
+              className={`flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-all duration-300 ${
+                activeTab === 'mobile'
+                  ? 'bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] text-white shadow-lg'
+                  : 'text-white/70 hover:text-white'
+              }`}
+            >
+              <FaMobileAlt size={12} /> Interactive Mobile Apps ({apps.length})
+            </button>
+          </div>
         </motion.div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          className="space-y-10"
-        >
-          {apps.map((app, index) => (
-            <AppShowcase key={app.id} app={app} index={index} />
-          ))}
-        </motion.div>
+        {activeTab === 'case-studies' ? (
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {caseStudies.map((study) => (
+              <CaseStudyCard key={study.id} study={study} />
+            ))}
+          </motion.div>
+        ) : (
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="space-y-10"
+          >
+            {apps.map((app, index) => (
+              <AppShowcase key={app.id} app={app} index={index} />
+            ))}
+          </motion.div>
+        )}
       </div>
     </section>
   );
