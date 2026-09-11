@@ -2,18 +2,12 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { FaArrowRight, FaEnvelope, FaFileAlt, FaGithub, FaLinkedin, FaPhone, FaUser } from 'react-icons/fa';
+import { FaArrowRight, FaEnvelope, FaFileAlt, FaPhone } from 'react-icons/fa';
 import OrbitPortrait from './OrbitPortrait';
-
-const linkedInUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || '';
 
 const socials = [
   { icon: <FaEnvelope />, href: 'mailto:muhammadmuneeb1061@gmail.com', label: 'Email' },
   { icon: <FaPhone />, href: 'tel:+923051621117', label: 'Phone' },
-  { icon: <FaGithub />, href: 'https://github.com/usmanghias/muneeb', label: 'GitHub' },
-  ...(linkedInUrl
-    ? [{ icon: <FaLinkedin />, href: linkedInUrl, label: 'LinkedIn' }]
-    : []),
 ];
 
 const metrics = [

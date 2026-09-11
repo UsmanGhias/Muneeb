@@ -6,8 +6,6 @@ import {
   FaEnvelope,
   FaPhone,
   FaMapMarkerAlt,
-  FaGithub,
-  FaLinkedin,
   FaPaperPlane,
   FaCheckCircle,
   FaSpinner,
@@ -51,12 +49,9 @@ export default function Contact() {
   const [form, setForm] = useState<FormData>({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState<FormStatus>('idle');
   const [copied, setCopied] = useState<string | null>(null);
-  const linkedInUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || '';
-
   const socials = [
-    { icon: <FaGithub />, href: 'https://github.com/usmanghias/muneeb', label: 'GitHub' },
-    ...(linkedInUrl ? [{ icon: <FaLinkedin />, href: linkedInUrl, label: 'LinkedIn' }] : []),
     { icon: <FaEnvelope />, href: 'mailto:muhammadmuneeb1061@gmail.com', label: 'Email' },
+    { icon: <FaPhone />, href: 'tel:+923051621117', label: 'Phone' },
   ];
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -170,7 +165,7 @@ export default function Contact() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <span className="mr-1 text-sm text-[var(--text-secondary)]">Connect on</span>
+              <span className="mr-1 text-sm text-[var(--text-secondary)]">Direct Reach:</span>
               {socials.map((s) => (
                 <a
                   key={s.label}

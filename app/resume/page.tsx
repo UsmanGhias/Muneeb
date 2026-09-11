@@ -4,9 +4,7 @@ import Link from 'next/link';
 import { FaArrowLeft, FaEnvelope, FaRocket } from 'react-icons/fa';
 import {
   FaCode,
-  FaGithub,
   FaGraduationCap,
-  FaLinkedin,
   FaLocationDot,
   FaPhone,
   FaTrophy,
@@ -38,8 +36,6 @@ const contactItems = [
   { icon: FaEnvelope, label: 'muhammadmuneeb1061@gmail.com', href: 'mailto:muhammadmuneeb1061@gmail.com' },
   { icon: FaPhone, label: '+92 305 1621117', href: 'tel:+923051621117' },
   { icon: FaLocationDot, label: 'Samundri, Pakistan (Open to Remote & Relocation)' },
-  { icon: FaLinkedin, label: 'linkedin.com/in/m-muneeb', href: 'https://linkedin.com/' },
-  { icon: FaGithub, label: 'github.com/usmanghias/muneeb', href: 'https://github.com/usmanghias/muneeb' },
 ];
 
 const skillGroups = [

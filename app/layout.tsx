@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://muneeb-portfolio.vercel.app'),
   title: 'Muhammad Muneeb | Senior Full Stack Developer & Web Architect',
   description:
-    'Senior Full Stack Developer and Web Application Architect with a proven track record of delivering 25+ production-grade web applications and enterprise software platforms.',
+    'Senior Full Stack Developer and Web Application Architect building reliable web platforms, ERP systems, and cloud backends using React, Next.js, Node.js, and PostgreSQL.',
   keywords: [
     'Senior Full Stack Developer',
     'Web Application Architect',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Muhammad Muneeb | Senior Full Stack Developer & Web Architect',
     description:
-      'Senior Full Stack Developer and Web Application Architect delivering enterprise SaaS, ERP systems, and high-availability cloud solutions.',
+      'Senior Full Stack Developer building enterprise SaaS, ERP systems, and high-availability cloud solutions using Next.js, Node.js, and PostgreSQL.',
     type: 'website',
     images: ['/profile.jpeg'],
   },
