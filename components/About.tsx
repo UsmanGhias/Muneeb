@@ -2,28 +2,28 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { FaEnvelope, FaFileAlt, FaCheckCircle, FaLaptopCode, FaServer, FaGraduationCap, FaAward } from 'react-icons/fa';
+import { FaEnvelope, FaFileAlt, FaLaptopCode, FaServer, FaGraduationCap, FaCloud } from 'react-icons/fa';
 
-const highlights = [
-  {
-    icon: <FaServer className="text-[var(--accent)]" />,
-    title: 'Enterprise Architecture',
-    desc: 'Multi-tenant ERPs, government portals, and microservice APIs with 99.95% uptime.',
-  },
+const focusAreas = [
   {
     icon: <FaLaptopCode className="text-[var(--accent2)]" />,
-    title: 'Full-Stack Modern Web',
-    desc: 'High-performance React.js, Next.js SSR, TypeScript, Node.js, and Python/Django.',
+    title: 'Frontend Development',
+    desc: 'Interactive web apps and fast SSR storefronts using React, Next.js, TypeScript, and Tailwind CSS.',
+  },
+  {
+    icon: <FaServer className="text-[var(--accent)]" />,
+    title: 'Backend & APIs',
+    desc: 'RESTful microservices, GraphQL APIs, and real-time WebSocket pipelines built in Node.js and Python.',
+  },
+  {
+    icon: <FaCloud className="text-sky-400" />,
+    title: 'Databases & Cloud',
+    desc: 'PostgreSQL schema design, Redis caching, Docker containers, and deployments on AWS.',
   },
   {
     icon: <FaGraduationCap className="text-emerald-400" />,
     title: 'PUCIT Distinction & 3x TA',
-    desc: 'BS Software Engineering graduate with distinction; teaching assistant for 3 core courses.',
-  },
-  {
-    icon: <FaAward className="text-amber-400" />,
-    title: 'Global Production Track Record',
-    desc: 'Delivered 25+ production apps for 20+ clients across UAE, Saudi Arabia, USA, and UK.',
+    desc: 'BS Software Engineering degree with distinction; 3 semesters teaching data structures and networks.',
   },
 ];
 
@@ -46,7 +46,7 @@ export default function About() {
           <div className="title-line mt-5" />
         </motion.div>
 
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-12 lg:grid-cols-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -55,27 +55,25 @@ export default function About() {
             className="lg:col-span-7 text-left"
           >
             <h3 className="mb-4 text-2xl font-bold tracking-[-0.02em] text-white md:text-3xl">
-              Senior Full Stack Developer &amp; Web Application Architect
+              Software engineer focused on scalable web apps &amp; clean APIs.
             </h3>
 
-            <div className="space-y-4 text-base leading-[1.8] text-white/75 sm:text-lg">
+            <div className="space-y-4 text-base leading-[1.8] text-white/80">
               <p>
-                Results-driven Senior Full Stack Developer and Web Application Architect with a proven track
-                record of delivering 25+ production-grade web applications and enterprise platforms across
-                20+ international clients spanning the Middle East, Europe, and North America.
+                I&apos;m Muhammad Muneeb, a full stack software engineer from Pakistan.
+                Over the last 4+ years, I&apos;ve built production web apps, multi-tenant ERP systems,
+                government service portals, and real-time dashboards for clients across the Middle East,
+                Europe, and North America.
               </p>
               <p>
-                Expert in architecting and delivering scalable, high-availability solutions using React.js,
-                Next.js, Node.js, Express.js, Python, Django, and cloud-native infrastructure (AWS, Docker).
-                Specialized in building enterprise SaaS platforms, large-scale ERP systems, government &amp;
-                citizen service portals, e-commerce marketplaces, fintech dashboards, and healthcare information
-                systems.
+                I graduated with distinction in Software Engineering from PUCIT (Punjab University College of
+                Information Technology), where I was appointed as a 3-time Teaching Assistant for core courses
+                in Data Structures, Computer Networks, and Software Engineering.
               </p>
               <p>
-                Deeply skilled in full-lifecycle product engineering — from requirements gathering and system
-                design to API architecture, database optimization, CI/CD automation, and production deployment
-                at scale. Committed to writing clean, testable, maintainable code that ships on time and exceeds
-                client expectations.
+                My day-to-day stack centers on Next.js, React, Node.js, and PostgreSQL. I care about writing
+                clear, maintainable code, designing clean API boundaries, and delivering features on time without
+                technical debt.
               </p>
             </div>
 
@@ -86,7 +84,7 @@ export default function About() {
                   e.preventDefault();
                   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="about-cta inline-flex items-center gap-2 bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_rgba(106,71,255,0.25)]"
+                className="about-cta inline-flex items-center gap-2 bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_28px_rgba(106,71,255,0.25)]"
                 whileHover={{ scale: 1.02, y: -1 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -94,11 +92,11 @@ export default function About() {
               </motion.a>
               <Link href="/resume">
                 <motion.span
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:border-[var(--accent2)] hover:text-[var(--accent2)] cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-bold text-white transition-colors hover:border-[var(--accent2)] hover:text-[var(--accent2)] cursor-pointer"
                   whileHover={{ scale: 1.02, y: -1 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  <FaFileAlt /> View Detailed Resume
+                  <FaFileAlt /> View Resume
                 </motion.span>
               </Link>
             </div>
@@ -109,20 +107,20 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.14 }}
-            className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
+            className="grid gap-3.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
           >
-            {highlights.map((h) => (
+            {focusAreas.map((area) => (
               <div
-                key={h.title}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-md transition-all hover:border-[var(--accent)]/40 hover:bg-white/[0.05]"
+                key={area.title}
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-md transition-all hover:border-[var(--accent)]/40 hover:bg-white/[0.05]"
               >
-                <div className="mb-2.5 flex items-center gap-3">
-                  <div className="grid h-9 w-9 place-items-center rounded-xl bg-white/[0.05] text-lg">
-                    {h.icon}
+                <div className="mb-2 flex items-center gap-2.5">
+                  <div className="grid h-8 w-8 place-items-center rounded-lg bg-white/[0.05] text-base">
+                    {area.icon}
                   </div>
-                  <h4 className="text-base font-bold text-white">{h.title}</h4>
+                  <h4 className="text-sm font-bold text-white">{area.title}</h4>
                 </div>
-                <p className="text-xs leading-relaxed text-white/70">{h.desc}</p>
+                <p className="text-xs leading-relaxed text-white/70">{area.desc}</p>
               </div>
             ))}
           </motion.div>

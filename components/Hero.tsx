@@ -17,10 +17,10 @@ const socials = [
 ];
 
 const metrics = [
-  { value: '25+', label: 'Production Apps Delivered Worldwide' },
-  { value: '4+ Yrs', label: 'Senior Full Stack & Architecture' },
-  { value: '20+', label: 'Global Clients (UAE, Saudi, US, UK)' },
-  { value: '500K+', label: 'Daily Transactions Handled' },
+  { value: '4+ Yrs', label: 'Full-Stack Experience' },
+  { value: '25+', label: 'Shipped Applications' },
+  { value: '50K+', label: 'Active Users on Portals' },
+  { value: 'PUCIT', label: 'BSSE (Distinction)' },
 ];
 
 export default function Hero() {
@@ -42,32 +42,25 @@ export default function Hero() {
           >
             <div className="availability-pill mx-auto mb-6 lg:mx-0">
               <span />
-              Open to Remote &amp; Relocation
+              Available for Full-Time Roles &amp; Consulting
             </div>
 
-            <p className="mb-2 text-base font-semibold text-[var(--accent2)]">Hello, I&apos;m</p>
+            <p className="mb-2 text-base font-semibold text-[var(--accent2)]">Hi there, I&apos;m</p>
             <h1 className="mb-3 text-5xl font-black leading-[0.98] tracking-[-0.05em] text-white sm:text-6xl xl:text-7xl">
               Muhammad
               <br />
               <span className="gradient-text">Muneeb</span>
             </h1>
-            <h2 className="mb-2 text-xl font-bold text-white/90 sm:text-2xl">
-              Senior Full Stack Developer &amp; Web Architect
+            <h2 className="mb-4 text-xl font-bold text-white/90 sm:text-2xl">
+              Senior Full Stack Developer
             </h2>
-            <p className="mb-5 text-sm font-medium uppercase tracking-wider text-[var(--accent2)]">
-              BS Software Engineering (PUCIT) · 4+ Years Experience
-            </p>
-            <p className="mx-auto mb-4 max-w-xl text-base leading-relaxed text-white/75 lg:mx-0">
-              Specialized in architecting scalable enterprise SaaS platforms, multi-tenant ERP systems,
-              government citizen service portals, and high-throughput fintech dashboards using React.js,
-              Next.js, Node.js, Python, and cloud infrastructure (AWS, Docker).
-            </p>
-            <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-white/75 lg:mx-0">
-              Delivered 25+ production applications for 20+ international clients across the Middle East,
-              Europe, and North America with 100% satisfaction.
+
+            <p className="mx-auto mb-6 max-w-xl text-base leading-relaxed text-white/80 lg:mx-0 sm:text-lg">
+              I build reliable web platforms and scalable backends using React, Next.js, Node.js, and PostgreSQL.
+              Currently leading enterprise web architecture at Axiom Digital for clients across the UAE and Saudi Arabia.
             </p>
 
-            <div className="mb-6 flex flex-wrap justify-center gap-3 lg:justify-start">
+            <div className="mb-8 flex flex-wrap justify-center gap-3 lg:justify-start">
               <motion.a
                 href="#contact"
                 onClick={(e) => {
@@ -78,7 +71,7 @@ export default function Hero() {
                 whileHover={{ scale: 1.02, y: -1 }}
                 whileTap={{ scale: 0.98 }}
               >
-                Hire Me <FaArrowRight />
+                Let&apos;s Talk <FaArrowRight />
               </motion.a>
               <Link href="/resume">
                 <motion.span
@@ -90,16 +83,16 @@ export default function Hero() {
                 </motion.span>
               </Link>
               <motion.a
-                href="#about"
+                href="#experience"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollTo('about');
+                  scrollTo('experience');
                 }}
                 className="secondary-cta"
                 whileHover={{ scale: 1.02, y: -1 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <FaUser /> About Me
+                Experience
               </motion.a>
             </div>
 
