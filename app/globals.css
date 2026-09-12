@@ -364,3 +364,76 @@ textarea:focus {
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.12);
 }
+
+@media print {
+  @page {
+    margin: 10mm 12mm;
+    size: auto;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.4 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide screen-only interactive chrome */
+  nav,
+  .print\:hidden,
+  .navbar,
+  .availability-pill,
+  button,
+  footer,
+  .hero-shell,
+  .about-bg,
+  .hero-buttons {
+    display: none !important;
+  }
+
+  main {
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+  }
+
+  article {
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  aside {
+    border: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  h1, h2, h3, h4, strong {
+    color: #000000 !important;
+  }
+
+  p, li, span, a {
+    color: #1f2937 !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+
+  .job-card-print,
+  .project-card-print,
+  .education-card-print {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}

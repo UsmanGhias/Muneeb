@@ -13,6 +13,7 @@ const experiences = [
     location: 'Remote (UAE & Saudi Clients)',
     period: 'Jan 2024 – Present',
     icon: <FaServer />,
+    tags: ['Next.js', 'React.js', 'Node.js', 'PostgreSQL', 'Redis', 'Docker', 'AWS', 'WebSockets', 'GraphQL'],
     bullets: [
       'Led development of a bilingual (Arabic/English) government citizen services portal for visa and document verification, serving 50,000+ registered users with 99.95% uptime on AWS.',
       'Architected a multi-tenant ERP platform covering HR, payroll, inventory, and reporting using Next.js, Node.js/Express, PostgreSQL, and Redis caching.',
@@ -30,6 +31,7 @@ const experiences = [
     location: 'Lahore, Pakistan',
     period: 'Mar 2023 – Dec 2023',
     icon: <FaRocket />,
+    tags: ['React.js', 'Node.js', 'MongoDB', 'Elasticsearch', 'Next.js', 'Stripe', 'Docker'],
     bullets: [
       'Built a business SaaS suite with 15+ integrated modules (CRM, invoicing, project management) in React, Node.js, and MongoDB, onboarding 200+ clients in 6 months.',
       'Developed a hospital EHR platform unifying patient records, appointments, and billing, cutting administrative overhead by 40%.',
@@ -46,6 +48,7 @@ const experiences = [
     location: 'Remote (Global Clients)',
     period: 'Jun 2021 – Feb 2023',
     icon: <FaGlobe />,
+    tags: ['React.js', 'Next.js', 'Node.js', 'PostgreSQL', 'PostGIS', 'D3.js', 'Redis', 'WebSockets'],
     bullets: [
       'Delivered 25+ custom web applications for clients across Saudi Arabia, UAE, the US, UK, and Europe with 100% satisfaction.',
       'Built a real-time fintech dashboard processing 500K+ daily transactions with D3.js and sub-50ms Redis query caching.',
@@ -62,6 +65,7 @@ const experiences = [
     location: 'Remote',
     period: 'Jan 2021 – May 2021',
     icon: <FaLaptopCode />,
+    tags: ['React.js', 'JavaScript', 'Tailwind CSS', 'Node.js', 'REST APIs', 'Git', 'Figma'],
     bullets: [
       'Converted Figma and Adobe XD prototypes into responsive, pixel-accurate web interfaces using React.js and Tailwind CSS.',
       'Built and integrated REST API endpoints in Node.js/Express with JWT authentication and input validation.',
@@ -140,6 +144,19 @@ export default function Experience() {
                     {exp.period}
                   </span>
                 </div>
+              </div>
+
+              {/* Technology Tags */}
+              <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+                <span className="text-[0.68rem] font-bold uppercase tracking-wider text-white/50">Tech:</span>
+                {exp.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs font-medium text-[var(--accent2)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
 
               <ul className="mt-4 space-y-2.5">
