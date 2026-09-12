@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://muneeb-portfolio.vercel.app'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://muneebhaider.vercel.app'),
   title: 'Muhammad Muneeb | Senior Full Stack Developer & Web Architect',
   description:
     'Senior Full Stack Developer and Web Application Architect building reliable web platforms, ERP systems, and cloud backends using React, Next.js, Node.js, and PostgreSQL.',
