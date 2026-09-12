@@ -42,7 +42,7 @@ const experiences = [
   {
     title: 'Full Stack Web Developer',
     subtitle: 'Client Delivery & Web Applications',
-    badge: 'Top Rated on Upwork',
+    badge: 'Freelance & Contract',
     badgeColor: 'from-emerald-500 to-teal-500',
     company: 'Upwork & Direct Clients',
     location: 'Remote (Global Clients)',

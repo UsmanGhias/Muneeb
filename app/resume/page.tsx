@@ -80,7 +80,7 @@ const experiences = [
     place: 'Remote (Global Clients)',
     role: 'Full Stack Web Developer',
     company: 'Upwork & Direct Clients',
-    type: 'Top Rated on Upwork',
+    type: 'Freelance & Contract',
     tags: ['React.js', 'Next.js', 'Node.js', 'PostgreSQL', 'PostGIS', 'D3.js', 'Redis', 'WebSockets'],
     points: [
       'Delivered 25+ custom web applications for clients across Saudi Arabia, UAE, the US, UK, and Europe with 100% satisfaction.',
